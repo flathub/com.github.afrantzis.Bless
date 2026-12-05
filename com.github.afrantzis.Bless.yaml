@@ -1,12 +1,12 @@
-
 app-id: com.github.afrantzis.Bless
 runtime: org.gnome.Platform
 sdk: org.gnome.Sdk
-runtime-version: '49'
+runtime-version: '51'
 sdk-extensions:
   - org.freedesktop.Sdk.Extension.mono6
 rename-desktop-file: bless.desktop
 command: bless
+rename-icon: bless-icon-upscaled
 finish-args:
   - --socket=x11
   - --share=ipc
@@ -46,10 +46,8 @@ modules:
     config-opts:
       - -Dtests=false
     post-install:
-      - install -t ${FLATPAK_DEST}/share/appdata/ -Dm644 ../com.github.afrantzis.Bless.metainfo.xml
-      - desktop-file-edit --set-key=Icon --set-value=${FLATPAK_ID} /app/share/applications/bless.desktop
-      - install -D ../data/bless-48x48.png ${FLATPAK_DEST}/share/icons/hicolor/48x48/apps/${FLATPAK_ID}.png
-      - install -D ../bless-icon-upscaled.png ${FLATPAK_DEST}/share/icons/hicolor/128x128/apps/${FLATPAK_ID}.png
+      - install -Dm644 ../${FLATPAK_ID}.metainfo.xml -t /app/share/appdata/
+      - install -Dm644 ../bless-icon-upscaled.png -t /app/share/icons/hicolor/128x128/apps/
     sources:
       - type: archive
         url: https://github.com/afrantzis/bless/archive/v0.6.3.tar.gz
